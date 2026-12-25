@@ -1,0 +1,128 @@
+# Tracked products, agreed on 25 December 2026.
+#
+# symbol     the ticker as you see it on IG
+# yahoo      the symbol the collector asks Yahoo for
+# venue      LSE, US or FUT
+# category   commodity, commodity_shares, index, single_stock, future or underlying
+# underlying what the product follows
+# leverage   signed: 3 is a 3x long line, -3 is a 3x short line, 1 is unleveraged
+# cards      proactive (alerts and cards are sent) or on_request (answers in chat only)
+#
+# London lines marked on_request traded fewer than ten minutes a day over the
+# 20 sessions to 24 December 2026. They move to proactive once the IG ticket
+# shows a workable spread.
+#
+# Leverage and direction are validated against each issuer when the registry
+# is built (roadmap step 2). Dated futures contracts need replacing as they roll.
+
+products:
+  # Gold
+  - {symbol: 3GOL, yahoo: 3GOL.L, venue: LSE, category: commodity, underlying: gold, leverage: 3, cards: proactive}
+  - {symbol: 3GOS, yahoo: 3GOS.L, venue: LSE, category: commodity, underlying: gold, leverage: -3, cards: proactive}
+  - {symbol: LBUL, yahoo: LBUL.L, venue: LSE, category: commodity, underlying: gold, leverage: 2, cards: on_request}
+  - {symbol: SBUL, yahoo: SBUL.L, venue: LSE, category: commodity, underlying: gold, leverage: -1, cards: proactive}
+  - {symbol: GLD5, yahoo: GLD5.L, venue: LSE, category: commodity, underlying: gold, leverage: 5, cards: proactive}
+  - {symbol: UGL, yahoo: UGL, venue: US, category: commodity, underlying: gold, leverage: 2, cards: proactive}
+  - {symbol: GLL, yahoo: GLL, venue: US, category: commodity, underlying: gold, leverage: -2, cards: proactive}
+  # Silver
+  - {symbol: 3SIL, yahoo: 3SIL.L, venue: LSE, category: commodity, underlying: silver, leverage: 3, cards: proactive}
+  - {symbol: 3SIS, yahoo: 3SIS.L, venue: LSE, category: commodity, underlying: silver, leverage: -3, cards: proactive}
+  - {symbol: LSIL, yahoo: LSIL.L, venue: LSE, category: commodity, underlying: silver, leverage: 2, cards: proactive}
+  - {symbol: SSIL, yahoo: SSIL.L, venue: LSE, category: commodity, underlying: silver, leverage: -1, cards: on_request}
+  - {symbol: AGQ, yahoo: AGQ, venue: US, category: commodity, underlying: silver, leverage: 2, cards: proactive}
+  - {symbol: ZSL, yahoo: ZSL, venue: US, category: commodity, underlying: silver, leverage: -2, cards: proactive}
+  # WTI oil
+  - {symbol: 3OIL, yahoo: 3OIL.L, venue: LSE, category: commodity, underlying: wti, leverage: 3, cards: proactive}
+  - {symbol: 3OIS, yahoo: 3OIS.L, venue: LSE, category: commodity, underlying: wti, leverage: -3, cards: proactive}
+  - {symbol: LOIL, yahoo: LOIL.L, venue: LSE, category: commodity, underlying: wti, leverage: 2, cards: proactive}
+  - {symbol: SOIL, yahoo: SOIL.L, venue: LSE, category: commodity, underlying: wti, leverage: -1, cards: proactive}
+  - {symbol: UCO, yahoo: UCO, venue: US, category: commodity, underlying: wti, leverage: 2, cards: proactive}
+  - {symbol: SCO, yahoo: SCO, venue: US, category: commodity, underlying: wti, leverage: -2, cards: proactive}
+  # Brent oil
+  - {symbol: 3BRL, yahoo: 3BRL.L, venue: LSE, category: commodity, underlying: brent, leverage: 3, cards: proactive}
+  - {symbol: 3BRS, yahoo: 3BRS.L, venue: LSE, category: commodity, underlying: brent, leverage: -3, cards: proactive}
+  - {symbol: LBRT, yahoo: LBRT.L, venue: LSE, category: commodity, underlying: brent, leverage: 2, cards: proactive}
+  - {symbol: SBRT, yahoo: SBRT.L, venue: LSE, category: commodity, underlying: brent, leverage: -1, cards: proactive}
+  # Copper
+  - {symbol: 3HCL, yahoo: 3HCL.L, venue: LSE, category: commodity, underlying: copper, leverage: 3, cards: proactive}
+  - {symbol: 3HCS, yahoo: 3HCS.L, venue: LSE, category: commodity, underlying: copper, leverage: -3, cards: on_request}
+  - {symbol: LCOP, yahoo: LCOP.L, venue: LSE, category: commodity, underlying: copper, leverage: 2, cards: on_request}
+  - {symbol: SCOP, yahoo: SCOP.L, venue: LSE, category: commodity, underlying: copper, leverage: -1, cards: on_request}
+  - {symbol: UCOP, yahoo: UCOP, venue: US, category: commodity, underlying: copper, leverage: 2, cards: proactive}
+  # Miners and energy shares
+  - {symbol: NUGT, yahoo: NUGT, venue: US, category: commodity_shares, underlying: gold_miners, leverage: 2, cards: proactive}
+  - {symbol: DUST, yahoo: DUST, venue: US, category: commodity_shares, underlying: gold_miners, leverage: -2, cards: proactive}
+  - {symbol: GDXU, yahoo: GDXU, venue: US, category: commodity_shares, underlying: gold_miners, leverage: 3, cards: proactive}
+  - {symbol: GDXD, yahoo: GDXD, venue: US, category: commodity_shares, underlying: gold_miners, leverage: -3, cards: proactive}
+  - {symbol: GUSH, yahoo: GUSH, venue: US, category: commodity_shares, underlying: oil_gas_producers, leverage: 2, cards: proactive}
+  - {symbol: DRIP, yahoo: DRIP, venue: US, category: commodity_shares, underlying: oil_gas_producers, leverage: -2, cards: proactive}
+  - {symbol: ERX, yahoo: ERX, venue: US, category: commodity_shares, underlying: energy_sector, leverage: 2, cards: proactive}
+  - {symbol: ERY, yahoo: ERY, venue: US, category: commodity_shares, underlying: energy_sector, leverage: -2, cards: proactive}
+  # Nasdaq 100
+  - {symbol: QQQ3, yahoo: QQQ3.L, venue: LSE, category: index, underlying: nasdaq100, leverage: 3, cards: proactive}
+  - {symbol: QQQS, yahoo: QQQS.L, venue: LSE, category: index, underlying: nasdaq100, leverage: -3, cards: proactive}
+  - {symbol: QS5L, yahoo: QS5L.L, venue: LSE, category: index, underlying: nasdaq100, leverage: 5, cards: on_request}
+  - {symbol: QS5S, yahoo: QS5S.L, venue: LSE, category: index, underlying: nasdaq100, leverage: -5, cards: proactive}
+  - {symbol: TQQQ, yahoo: TQQQ, venue: US, category: index, underlying: nasdaq100, leverage: 3, cards: proactive}
+  - {symbol: SQQQ, yahoo: SQQQ, venue: US, category: index, underlying: nasdaq100, leverage: -3, cards: proactive}
+  # S&P 500
+  - {symbol: 3USL, yahoo: 3USL.L, venue: LSE, category: index, underlying: sp500, leverage: 3, cards: proactive}
+  - {symbol: 3USS, yahoo: 3USS.L, venue: LSE, category: index, underlying: sp500, leverage: -3, cards: proactive}
+  - {symbol: 5USL, yahoo: 5USL.L, venue: LSE, category: index, underlying: sp500, leverage: 5, cards: on_request}
+  - {symbol: 5USS, yahoo: 5USS.L, venue: LSE, category: index, underlying: sp500, leverage: -5, cards: on_request}
+  - {symbol: UPRO, yahoo: UPRO, venue: US, category: index, underlying: sp500, leverage: 3, cards: proactive}
+  - {symbol: SPXU, yahoo: SPXU, venue: US, category: index, underlying: sp500, leverage: -3, cards: proactive}
+  # Semiconductors
+  - {symbol: 3SEM, yahoo: 3SEM.L, venue: LSE, category: index, underlying: semiconductors, leverage: 3, cards: proactive}
+  - {symbol: SC3S, yahoo: SC3S.L, venue: LSE, category: index, underlying: semiconductors, leverage: -3, cards: on_request}
+  - {symbol: SOXL, yahoo: SOXL, venue: US, category: index, underlying: semiconductors, leverage: 3, cards: proactive}
+  - {symbol: SOXS, yahoo: SOXS, venue: US, category: index, underlying: semiconductors, leverage: -3, cards: proactive}
+  # Magnificent 7
+  - {symbol: 3MG7, yahoo: 3MG7.L, venue: LSE, category: index, underlying: magnificent7, leverage: 3, cards: on_request}
+  - {symbol: 3M7S, yahoo: 3M7S.L, venue: LSE, category: index, underlying: magnificent7, leverage: -3, cards: on_request}
+  # FTSE 100
+  - {symbol: 3UKL, yahoo: 3UKL.L, venue: LSE, category: index, underlying: ftse100, leverage: 3, cards: proactive}
+  - {symbol: 3UKS, yahoo: 3UKS.L, venue: LSE, category: index, underlying: ftse100, leverage: -3, cards: proactive}
+  # Single stocks
+  - {symbol: NVDL, yahoo: NVDL, venue: US, category: single_stock, underlying: nvidia, leverage: 2, cards: proactive}
+  - {symbol: SNV3, yahoo: SNV3.L, venue: LSE, category: single_stock, underlying: nvidia, leverage: -3, cards: proactive}
+  - {symbol: TSLL, yahoo: TSLL, venue: US, category: single_stock, underlying: tesla, leverage: 2, cards: proactive}
+  - {symbol: TSLZ, yahoo: TSLZ, venue: US, category: single_stock, underlying: tesla, leverage: -2, cards: proactive}
+  - {symbol: MSTU, yahoo: MSTU, venue: US, category: single_stock, underlying: strategy, leverage: 2, cards: proactive}
+  - {symbol: MSTZ, yahoo: MSTZ, venue: US, category: single_stock, underlying: strategy, leverage: -2, cards: proactive}
+  - {symbol: PLTU, yahoo: PLTU, venue: US, category: single_stock, underlying: palantir, leverage: 2, cards: proactive}
+  - {symbol: LOFF, yahoo: LOFF, venue: US, category: single_stock, underlying: spacex, leverage: 2, cards: proactive}
+  - {symbol: ANTT, yahoo: ANTT, venue: US, category: single_stock, underlying: anthropic, leverage: 2, cards: proactive}
+  - {symbol: ANTZ, yahoo: ANTZ, venue: US, category: single_stock, underlying: anthropic, leverage: -2, cards: proactive}
+  - {symbol: 3LAP, yahoo: 3LAP.L, venue: LSE, category: single_stock, underlying: apple, leverage: 3, cards: on_request}
+  - {symbol: 3LAL, yahoo: 3LAL.L, venue: LSE, category: single_stock, underlying: alphabet, leverage: 3, cards: on_request}
+  - {symbol: 3SAL, yahoo: 3SAL.L, venue: LSE, category: single_stock, underlying: alphabet, leverage: -3, cards: on_request}
+
+  # Futures: the contracts the London products follow, and the continuous series
+  - {symbol: CLG27, yahoo: CLG27.NYM, venue: FUT, category: future, underlying: wti, leverage: 1, cards: on_request}
+  - {symbol: CLH27, yahoo: CLH27.NYM, venue: FUT, category: future, underlying: wti, leverage: 1, cards: on_request}
+  - {symbol: GCG27, yahoo: GCG27.CMX, venue: FUT, category: future, underlying: gold, leverage: 1, cards: on_request}
+  - {symbol: SIH27, yahoo: SIH27.CMX, venue: FUT, category: future, underlying: silver, leverage: 1, cards: on_request}
+  - {symbol: HGH27, yahoo: HGH27.CMX, venue: FUT, category: future, underlying: copper, leverage: 1, cards: on_request}
+  - {symbol: CL=F, yahoo: CL=F, venue: FUT, category: future, underlying: wti, leverage: 1, cards: on_request}
+  - {symbol: BZ=F, yahoo: BZ=F, venue: FUT, category: future, underlying: brent, leverage: 1, cards: on_request}
+  - {symbol: GC=F, yahoo: GC=F, venue: FUT, category: future, underlying: gold, leverage: 1, cards: on_request}
+  - {symbol: SI=F, yahoo: SI=F, venue: FUT, category: future, underlying: silver, leverage: 1, cards: on_request}
+  - {symbol: HG=F, yahoo: HG=F, venue: FUT, category: future, underlying: copper, leverage: 1, cards: on_request}
+
+  # Unleveraged underlyings on US exchanges
+  - {symbol: GLD, yahoo: GLD, venue: US, category: underlying, underlying: gold, leverage: 1, cards: on_request}
+  - {symbol: SLV, yahoo: SLV, venue: US, category: underlying, underlying: silver, leverage: 1, cards: on_request}
+  - {symbol: USO, yahoo: USO, venue: US, category: underlying, underlying: wti, leverage: 1, cards: on_request}
+  - {symbol: CPER, yahoo: CPER, venue: US, category: underlying, underlying: copper, leverage: 1, cards: on_request}
+  - {symbol: QQQ, yahoo: QQQ, venue: US, category: underlying, underlying: nasdaq100, leverage: 1, cards: on_request}
+  - {symbol: SPY, yahoo: SPY, venue: US, category: underlying, underlying: sp500, leverage: 1, cards: on_request}
+  - {symbol: SMH, yahoo: SMH, venue: US, category: underlying, underlying: semiconductors, leverage: 1, cards: on_request}
+  - {symbol: NVDA, yahoo: NVDA, venue: US, category: underlying, underlying: nvidia, leverage: 1, cards: on_request}
+  - {symbol: TSLA, yahoo: TSLA, venue: US, category: underlying, underlying: tesla, leverage: 1, cards: on_request}
+  - {symbol: MSTR, yahoo: MSTR, venue: US, category: underlying, underlying: strategy, leverage: 1, cards: on_request}
+  - {symbol: PLTR, yahoo: PLTR, venue: US, category: underlying, underlying: palantir, leverage: 1, cards: on_request}
+  - {symbol: SPCX, yahoo: SPCX, venue: US, category: underlying, underlying: spacex, leverage: 1, cards: on_request}
+  - {symbol: ANT, yahoo: ANT, venue: US, category: underlying, underlying: anthropic, leverage: 1, cards: on_request}
+  - {symbol: AAPL, yahoo: AAPL, venue: US, category: underlying, underlying: apple, leverage: 1, cards: on_request}
+  - {symbol: GOOGL, yahoo: GOOGL, venue: US, category: underlying, underlying: alphabet, leverage: 1, cards: on_request}
