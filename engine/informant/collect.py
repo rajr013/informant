@@ -132,8 +132,8 @@ def run(symbols: list[str], store: BarStore | None = None, fetch: Fetch = yahoo_
     return result
 
 
-def log_path(root: Path) -> Path:
-    return root / "runs" / "collector.jsonl"
+def log_path(root: Path | str) -> Path:
+    return Path(root) / "runs" / "collector.jsonl"
 
 
 def append_log(root: Path, result: RunResult) -> None:

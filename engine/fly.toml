@@ -1,0 +1,27 @@
+# Fly.io configuration for the Informant engine.
+# Deploy from this folder with:  fly deploy --ha=false
+#
+# The app has no public address. It runs one small machine that keeps the
+# scheduler alive, with a volume at /data for the minute bars and the run log.
+
+app = "informant-rajr013"
+primary_region = "lhr"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  INFORMANT_DATA_DIR = "/data"
+  INFORMANT_COLLECT_UTC = "22:30"
+
+[[mounts]]
+  source = "informant_data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[[restart]]
+  policy = "always"
+  retries = 10
