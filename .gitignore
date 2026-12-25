@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Informant: collected market data and local databases
+data/
+*.parquet.tmp
+*.sqlite3
